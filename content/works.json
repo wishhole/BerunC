@@ -1,0 +1,111 @@
+{
+ "site": {
+  "name": "Your Name",
+  "tagline": "Blender tools, 3D worlds and art, built by one person.",
+  "about": "Write a short story about yourself here. Change it any time from /admin.",
+  "email": "you@yourdomain.com",
+  "socials": "https://instagram.com/yourname"
+ },
+ "items": [
+  {
+   "title": "Ani Sculpt",
+   "category": "Addon",
+   "kind": "Product",
+   "image": "",
+   "description": "Pose-sculpt mode for fast armature posing. Press F1, pick a brush, drag.",
+   "price": "$19",
+   "buy_url": "https://gumroad.com/",
+   "version": "1.0",
+   "blender": "4.2 to 5.2",
+   "features": [
+    "F1 enters pose-sculpt mode on the selected bone",
+    "Number-key brushes: drag, curl and more",
+    "Ctrl+Z steps back, F1 exits"
+   ],
+   "docs_url": ""
+  },
+  {
+   "title": "Quad Remesher",
+   "category": "Addon",
+   "kind": "Product",
+   "image": "",
+   "description": "QuadWild-based remeshing, one click from inside Blender.",
+   "price": "$29",
+   "buy_url": "https://gumroad.com/",
+   "version": "0.9",
+   "blender": "4.2 to 5.2",
+   "features": [
+    "Rust solver runs outside Blender",
+    "Clean quad flow on sculpts and scans"
+   ],
+   "docs_url": ""
+  },
+  {
+   "title": "Cracks & Stains Pack",
+   "category": "Texture",
+   "kind": "Product",
+   "image": "",
+   "description": "Seamless crack and stain textures for layered materials.",
+   "price": "$9",
+   "buy_url": "https://gumroad.com/",
+   "version": "1.0",
+   "blender": "Any",
+   "features": [
+    "Seamless tiles",
+    "Works with layered stamp materials"
+   ],
+   "docs_url": ""
+  },
+  {
+   "title": "Neon Tide",
+   "category": "Art",
+   "kind": "Work",
+   "image": "",
+   "description": "Digital painting, 2026.",
+   "price": "",
+   "buy_url": "",
+   "version": "",
+   "blender": "",
+   "features": [],
+   "docs_url": ""
+  },
+  {
+   "title": "Hollow Citadel",
+   "category": "3D",
+   "kind": "Work",
+   "image": "",
+   "description": "Sculpted and rendered in Blender.",
+   "price": "",
+   "buy_url": "",
+   "version": "",
+   "blender": "",
+   "features": [],
+   "docs_url": ""
+  },
+  {
+   "title": "Glass Bloom",
+   "category": "Art",
+   "kind": "Work",
+   "image": "",
+   "description": "Ink and light study.",
+   "price": "",
+   "buy_url": "",
+   "version": "",
+   "blender": "",
+   "features": [],
+   "docs_url": ""
+  }
+ ],
+ "news": [
+  {
+   "date": "2026-12-10",
+   "title": "Ani Sculpt 1.0 released",
+   "text": "First public release. Works with Blender 4.2 to 5.2."
+  },
+  {
+   "date": "2026-11-20",
+   "title": "New site",
+   "text": "Works, products and updates now live in one place."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05060b;--ink:#eceef6;--dim:#8f95aa;--acc:#8a7dff;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.55 'Chakra Petch',sans-serif}
+.mono{font-family:'IBM Plex Mono',monospace}
+a{color:inherit}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;padding:5.5rem 2vw 1.2rem;border-bottom:1px solid var(--line)}
+header h1{font-weight:700;font-size:clamp(2.4rem,9vw,7rem);line-height:.9;letter-spacing:-.035em}
+header p{color:var(--dim);max-width:34ch}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:.9rem 2vw;background:rgba(5,6,11,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav b{font-weight:700}nav a{margin-left:1.4rem;text-decoration:none;color:var(--dim)}nav a:hover{color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tabs button{font:500 .9rem 'IBM Plex Mono',monospace;padding:.8rem 1.4rem;border:0;border-right:1px solid var(--line);background:none;color:var(--dim);cursor:pointer}
+.tabs button:hover{color:var(--ink)}.tabs button.on{background:var(--acc);color:#07040f}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:25vw;grid-auto-flow:dense;gap:0}
+.tile{position:relative;overflow:hidden;border:0;border-right:1px solid var(--bg);border-bottom:1px solid var(--bg);padding:0;background:#0b0d18;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.tile:nth-child(7n+1){grid-column:span 2;grid-row:span 2}
+.tile:nth-child(7n+4){grid-column:span 2}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s}
+.tile:hover img,.tile:focus-visible img{transform:scale(1.07);filter:brightness(.55) saturate(1.2)}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:1rem 1.1rem;background:linear-gradient(transparent,rgba(5,6,11,.9))}
+.tile h3{font-size:1.15rem;line-height:1.15}
+.tile .m{font:400 .78rem 'IBM Plex Mono',monospace;color:#c4c8da}
+.tile .d{max-height:0;opacity:0;overflow:hidden;color:#d7dae8;font-size:.95rem;transition:max-height .4s,opacity .4s}
+.tile:hover .d,.tile:focus-visible .d{max-height:6em;opacity:1;margin-top:.4rem}
+.tile .pr{position:absolute;top:0;right:0;background:var(--acc);color:#07040f;font:500 .85rem 'IBM Plex Mono',monospace;padding:.3rem .7rem;clip-path:polygon(0 0,100% 0,100% 100%,10px 100%)}
+.tile::before,.tile::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--acc);opacity:0;transition:opacity .25s;z-index:2}
+.tile::before{top:8px;left:8px;border-right:0;border-bottom:0}.tile::after{right:8px;bottom:8px;border-left:0;border-top:0}
+.tile:hover::before,.tile:hover::after,.tile:focus-visible::before,.tile:focus-visible::after{opacity:1}
+.news div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:1.2rem 2vw;border-bottom:1px solid var(--line)}
+.news time{color:var(--acc);font:400 .9rem 'IBM Plex Mono',monospace}.news h3{font-size:1.15rem}.news p{color:var(--dim)}
+footer{padding:9vh 2vw 5vh}
+footer a.m{font-weight:700;font-size:clamp(1.4rem,5vw,3.4rem);text-decoration:none;overflow-wrap:anywhere}
+#pop{position:fixed;inset:0;z-index:20;background:rgba(2,3,8,.88);backdrop-filter:blur(10px);display:none;overflow:auto;padding:5vh 3vw}
+#pop.on{display:block}
+#pop article{max-width:1000px;margin:0 auto;background:#07080f;border:1px solid var(--acc);position:relative}
+#pop img{width:100%;max-height:72vh;object-fit:contain;background:#000;display:block}
+#pop .body{padding:1.6rem 1.8rem 2rem}#pop h2{font-size:2.2rem;line-height:1;margin:.3rem 0 .8rem}#pop ul{margin:1rem 0 1rem 1.2rem;color:var(--dim)}
+.btn{display:inline-block;margin:.8rem .6rem 0 0;padding:.65rem 1.3rem;border:1px solid var(--ink);background:none;color:var(--ink);text-decoration:none;font:700 .95rem 'Chakra Petch';cursor:pointer;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#07040f}.btn:hover{background:var(--ink);color:var(--bg)}
+#x{position:absolute;top:.7rem;right:.7rem;z-index:2;background:var(--bg)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+@media(max-width:800px){#grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:46vw}.news div{grid-template-columns:1fr;gap:.2rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<nav><b id="logo">Studio</b><span><a href="#top">Gallery</a><a href="#updates">Updates</a><a href="#contact">Contact</a></span></nav>
+<header id="top"><h1 id="name"></h1><p id="tag"></p></header>
+<div class="tabs" id="tabs"></div>
+<main id="grid"></main>
+<section id="updates" class="news"></section>
+<footer id="contact"><p class="mono" id="about-text" style="color:var(--dim);max-width:60ch;margin-bottom:1.6rem"></p><a class="m" id="mail" href="#"></a><p id="soc"></p></footer>
+<div id="pop" role="dialog" aria-modal="true" aria-label="Details"><article id="pop-in"></article></div>
+<script>
+const FALLBACK={site:{name:"Your Name",tagline:"",about:"",email:"",socials:""},items:[],news:[]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const PAL=[['#8a7dff','#0b0d2a'],['#3fd5ff','#101030'],['#ff5d7a','#1a0b24'],['#5affb8','#0a1a20'],['#ffcf5a','#2a0f1e']];
+let ITEMS=[];
+function art(i){/* placeholder artwork until you upload an image */
+  const c=document.createElement('canvas');c.width=640;c.height=640;const x=c.getContext('2d');
+  let s=i*9301+49297;const r=()=>(s=(s*9301+49297)%233280)/233280;
+  const [a,b]=PAL[i%5];const g=x.createLinearGradient(0,0,640,640);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,640,640);
+  for(let k=0;k<16;k++){x.globalAlpha=.2+r()*.5;x.fillStyle=PAL[Math.floor(r()*5)][r()>.5?0:1];x.beginPath();x.arc(r()*640,r()*640,20+r()*190,0,7);x.fill()}
+  x.globalAlpha=.7;x.strokeStyle='#fff';x.lineWidth=2;for(let k=0;k<6;k++){x.beginPath();x.arc(320,320,50+k*45+r()*20,r()*6,r()*6+3);x.stroke()}
+  return c.toDataURL('image/jpeg',.85)}
+const src=(it,i)=>it.image||art(i);
+const meta=it=>[it.category,it.version&&'v'+it.version].filter(Boolean).join(' / ');
+function openItem(s){
+  const i=ITEMS.findIndex(t=>slug(t.title)===s),it=ITEMS[i]; if(!it){$('pop').classList.remove('on');return}
+  const f=(it.features||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  $('pop-in').innerHTML=`<button class="btn" id="x">Close</button><img src="${esc(src(it,i))}" alt="${esc(it.title)}"><div class="body"><small class="mono">${esc(meta(it))}${it.blender?' / Blender '+esc(it.blender):''}</small><h2>${esc(it.title)}</h2><p>${esc(it.description)}</p>${f?`<ul>${f}</ul>`:''}<p>${it.kind==='Product'&&it.buy_url?`<a class="btn p" href="${esc(it.buy_url)}" target="_blank" rel="noopener">Buy ${esc(it.price)}</a>`:''}${it.docs_url?`<a class="btn" href="${esc(it.docs_url)}" target="_blank" rel="noopener">Docs</a>`:''}</p></div>`;
+  $('pop').classList.add('on');$('x').focus();$('x').onclick=()=>{history.replaceState(null,'','#');$('pop').classList.remove('on')};
+}
+addEventListener('hashchange',()=>openItem(location.hash.slice(1)));
+addEventListener('keydown',e=>e.key==='Escape'&&$('x')&&$('pop').classList.contains('on')&&$('x').click());
+function render(d){
+  const s=d.site;ITEMS=d.items||[];
+  document.title=s.name;$('logo').textContent=s.name;$('name').textContent=s.name;$('tag').textContent=s.tagline;
+  $('about-text').textContent=s.about;$('mail').textContent=s.email;$('mail').href='mailto:'+s.email;
+  $('soc').innerHTML=s.socials?`<a class="mono" style="color:var(--dim)" href="${esc(s.socials)}">${esc(s.socials)}</a>`:'';
+  const cats=['All','Shop',...new Set(ITEMS.filter(i=>i.kind!=='Product').map(i=>i.category))];
+  const show=c=>{$('grid').innerHTML=ITEMS.map((it,i)=>[it,i]).filter(([it])=>c==='All'||(c==='Shop'?it.kind==='Product':it.category===c&&it.kind!=='Product')).map(([it,i])=>
+    `<button class="tile" data-s="${slug(it.title)}"><img src="${esc(src(it,i))}" alt="" loading="lazy">${it.kind==='Product'?`<span class="pr">${esc(it.price)}</span>`:''}<span class="cap"><span class="m">${esc(meta(it))}</span><h3>${esc(it.title)}</h3><span class="d" style="display:block">${esc(it.description)}</span></span></button>`).join('');
+    [...$('tabs').children].forEach(b=>b.classList.toggle('on',b.textContent===c))};
+  $('tabs').innerHTML=cats.map(c=>`<button>${esc(c)}</button>`).join('');$('tabs').onclick=e=>e.target.tagName==='BUTTON'&&show(e.target.textContent);show('All');
+  $('grid').onclick=e=>{const t=e.target.closest('.tile');if(t)location.hash=t.dataset.s};
+  $('updates').innerHTML=(d.news||[]).map(n=>`<div><time>${esc(n.date)}</time><span><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></span></div>`).join('');
+  openItem(location.hash.slice(1));
+}
+/*DATA*/fetch('content/works.json').then(r=>r.json()).catch(()=>FALLBACK).then(render);/*END*/
+</script></body></html>

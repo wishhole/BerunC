@@ -1,0 +1,56 @@
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/YOUR_REPO   # e.g. jane/portfolio
+  branch: main
+media_folder: assets/uploads
+public_folder: /assets/uploads
+site_url: https://yourdomain.com
+collections:
+  - name: site
+    label: Site
+    files:
+      - name: works
+        label: Works, shop and info
+        file: content/works.json
+        format: json
+        fields:
+          - label: Site info
+            name: site
+            widget: object
+            fields:
+              - {label: Name, name: name, widget: string}
+              - {label: Tagline, name: tagline, widget: string}
+              - {label: About, name: about, widget: text}
+              - {label: Email, name: email, widget: string}
+              - {label: Instagram or other link, name: socials, widget: string, required: false}
+          - label: Items
+            name: items
+            widget: list
+            summary: "{{fields.category}}: {{fields.title}}"
+            fields:
+              - {label: Title, name: title, widget: string}
+              - label: Category
+                name: category
+                widget: select
+                options: [Art, 3D, Addon, Texture, Animation, Other]
+              - label: Type
+                name: kind
+                widget: select
+                options: [Work, Product]
+                default: Work
+              - {label: Image, name: image, widget: image, required: false}
+              - {label: Description, name: description, widget: text}
+              - {label: Price (products only), name: price, widget: string, required: false}
+              - {label: Buy link (Gumroad, Lemon Squeezy, Stripe, Ko-fi), name: buy_url, widget: string, required: false}
+              - {label: Version, name: version, widget: string, required: false}
+              - {label: Blender versions, name: blender, widget: string, required: false}
+              - {label: Features, name: features, widget: list, required: false, field: {label: Feature, name: feature, widget: string}}
+              - {label: Docs link, name: docs_url, widget: string, required: false}
+          - label: Updates
+            name: news
+            widget: list
+            summary: "{{fields.date}}: {{fields.title}}"
+            fields:
+              - {label: Date, name: date, widget: string}
+              - {label: Title, name: title, widget: string}
+              - {label: Text, name: text, widget: text}
